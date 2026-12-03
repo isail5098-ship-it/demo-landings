@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чёрный гребень - мужской барбершоп (демо)</title>
+<meta name="description" content="Демо-лендинг барбершопа: мужские стрижки, борода, бритьё, запись онлайн">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/haircut-hall.webp">
+<style>
+  :root {
+    --paper: #E6E4E0;
+    --cream: #F2EEE7;
+    --ink: #111111;
+    --black: #0D0D0D;
+    --grey: #6d6a66;
+    --line: #cfcbc4;
+    --red: #8E1C1C;
+    --red-d: #741515;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .caps { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 600; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
+  .bar-red { width: 44px; height: 3px; background: var(--red); margin-top: 12px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 26px; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border: 0; cursor: pointer; transition: background .2s, color .2s; }
+  .btn-black { background: var(--ink); color: #fff; }
+  .btn-black:hover { background: var(--red); }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: var(--red-d); }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.7); color: #fff; background: transparent; }
+  .btn-ghost:hover { background: #fff; color: var(--ink); }
+
+  /* Верхняя полоска и шапка */
+  .topline { background: var(--black); color: #d8d4cd; text-align: center; padding: 8px 10px; font-size: 11px; }
+  header { position: sticky; top: 0; z-index: 30; background: rgba(230,228,224,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .head { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 900; font-size: 19px; letter-spacing: -.02em; text-transform: uppercase; }
+  nav { display: none; gap: 34px; }
+  nav a:hover { color: var(--red); }
+  .head .btn { padding: 10px 14px; font-size: 11px; }
+
+  /* Первый экран: фото на весь экран */
+  .hero { position: relative; background: #0b0b0b; color: #fff; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; filter: grayscale(1) contrast(1.12) brightness(.92); }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0b0b0b 0%, rgba(11,11,11,.88) 30%, rgba(11,11,11,.25) 62%, rgba(11,11,11,.4) 100%); }
+  .hero-content { position: relative; min-height: 600px; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px 20px 36px; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; color: #d8d4cd; margin-bottom: 18px; }
+  .eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--red); }
+  .hero h1 { font-weight: 900; font-size: 44px; line-height: .95; text-transform: uppercase; letter-spacing: -.025em; }
+  .hero p { color: #c9c4bc; margin: 18px 0 26px; max-width: 400px; font-size: 17px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .facts { background: #0b0b0b; color: #fff; border-top: 1px solid #262626; }
+  .facts-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .facts-row > div { padding: 20px 10px 22px; border-right: 1px solid #262626; }
+  .facts-row > div:first-child { padding-left: 0; }
+  .facts-row > div:last-child { border-right: 0; }
+  .facts b { display: block; font-weight: 900; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+  .facts small { color: #9b968e; font-size: 12px; }
+
+  /* Услуги плитками */
+  .works { background: var(--black); color: #fff; padding: 44px 0 52px; border-top: 1px solid #262626; }
+  .works-title { display: flex; justify-content: space-between; align-items: end; margin-bottom: 22px; gap: 16px; }
+  .works-title h2 { font-size: 30px; line-height: 1.05; }
+  .works-title span { color: #9b968e; font-size: 13px; max-width: 200px; text-align: right; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; }
+  .tile { position: relative; overflow: hidden; }
+  .tile img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .5s, transform .6s; }
+  .tile:hover img { filter: grayscale(0); transform: scale(1.04); }
+  .tile .cap { display: flex; justify-content: space-between; gap: 6px; padding: 12px 2px 0; }
+  .tile .cap b { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  .tile .cap i { font-style: normal; color: #b9b3aa; font-size: 13px; white-space: nowrap; }
+
+  /* Почему к нам */
+  .why { background: var(--paper); padding: 60px 0; }
+  .why-grid { display: grid; gap: 34px; }
+  .why-photo { position: relative; }
+  .why-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+  .why-badge { position: absolute; left: 14px; bottom: 14px; background: var(--red); color: #fff; padding: 14px 18px; }
+  .why-badge b { display: block; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+  .why-badge span { font-size: 11px; }
+  .why h2 { font-size: 40px; line-height: 1; }
+  .why .lead { color: var(--grey); margin-top: 18px; max-width: 460px; }
+  .cards { display: grid; gap: 12px; margin-top: 28px; }
+  .card { background: var(--cream); padding: 22px 22px 24px; border-top: 3px solid var(--ink); transition: border-color .25s, transform .25s; }
+  .card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .card-top span { font-weight: 900; font-size: 36px; line-height: 1; color: var(--red); letter-spacing: -.03em; }
+  .card svg { width: 30px; height: 30px; stroke: var(--ink); fill: none; stroke-width: 1.4; }
+  .card h3 { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+  .card p { color: var(--grey); font-size: 15px; }
+
+  /* Цены */
+  .prices { background: var(--cream); padding: 60px 0; }
+  .prices-grid { display: grid; gap: 34px; }
+  .prices-photo img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .prices h2 { font-size: 40px; line-height: 1; }
+  .list { margin-top: 26px; }
+  .item { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid #d9d3c9; }
+  .item b { font-weight: 700; font-size: 17px; }
+  .item small { display: block; color: var(--grey); font-size: 13px; font-weight: 400; }
+  .item .t { color: var(--grey); font-size: 14px; white-space: nowrap; }
+  .item .p { font-weight: 700; font-size: 17px; white-space: nowrap; min-width: 72px; text-align: right; }
+  .prices .hint { margin-top: 16px; color: var(--grey); font-size: 14px; }
+
+  /* Запись */
+  .book { background: var(--red); color: #fff; padding: 54px 0; }
+  .book-grid { display: grid; gap: 30px; }
+  .book h2 { font-size: 40px; line-height: 1.02; }
+  .book .bar-red { background: var(--cream); }
+  .book p { color: #f1d9d6; margin-top: 16px; max-width: 380px; }
+  .steps { margin-top: 26px; display: grid; gap: 10px; }
+  .steps div { display: flex; gap: 12px; color: #f6e6e3; font-size: 15px; }
+  .steps span { font-weight: 900; color: #fff; min-width: 22px; }
+  form { background: var(--cream); color: var(--ink); padding: 24px 20px; display: grid; gap: 16px; }
+  label, .lbl { display: grid; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+  input { width: 100%; border: 0; border-bottom: 1.5px solid #cbc3b6; background: transparent; padding: 10px 0; font: inherit; font-size: 16px; color: var(--ink); text-transform: none; letter-spacing: 0; border-radius: 0; }
+  input:focus { outline: none; border-color: var(--red); }
+  form .btn { width: 100%; margin-top: 8px; }
+  .book .note { font-size: 12px; color: var(--grey); text-align: center; margin: 0; max-width: none; }
+  .ok { display: none; background: var(--cream); color: var(--ink); padding: 40px 24px; text-align: center; }
+  .ok h3 { font-size: 26px; margin-bottom: 8px; }
+  .ok p { color: var(--grey); margin: 0 auto; }
+
+  /* Свой выпадающий список услуг */
+  .dd { position: relative; text-transform: none; letter-spacing: 0; }
+  .dd-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: transparent; border: 0; border-bottom: 1.5px solid #cbc3b6; padding: 10px 0; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; }
+  .dd-btn:focus-visible, .dd.open .dd-btn { outline: none; border-color: var(--red); }
+  .dd-btn svg { width: 14px; height: 14px; flex: none; transition: transform .25s; }
+  .dd.open .dd-btn svg { transform: rotate(180deg); }
+  .dd-list { list-style: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; background: var(--ink); color: #fff; padding: 6px 0; box-shadow: 0 22px 44px rgba(0,0,0,.35); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .dd.open .dd-list { opacity: 1; transform: none; pointer-events: auto; }
+  .dd-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 18px; font-size: 15px; cursor: pointer; border-left: 3px solid transparent; outline: none; }
+  .dd-list li i { font-style: normal; color: #9b968e; font-size: 14px; white-space: nowrap; }
+  .dd-list li:hover, .dd-list li:focus { background: #222; }
+  .dd-list li[aria-selected="true"] { border-left-color: var(--red); font-weight: 700; }
+  .dd-list li[aria-selected="true"] i { color: #fff; }
+
+  /* Контакты */
+  .contacts { background: var(--paper); }
+  .map { position: relative; height: 280px; background: #d6d2cb; overflow: hidden; }
+  .map svg.streets { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+  .pin-label { background: var(--ink); color: #fff; padding: 8px 12px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .pin-dot { width: 18px; height: 18px; background: var(--red); border: 3px solid #fff; border-radius: 50%; margin-top: 6px; box-shadow: 0 0 0 8px rgba(142,28,28,.22); }
+  .map-note { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #7a766f; }
+  .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 36px 20px 44px; }
+  .c-grid h2 { grid-column: 1 / -1; font-size: 34px; line-height: 1; }
+  .c-item .caps { color: var(--grey); display: block; margin-bottom: 4px; font-size: 11px; }
+  .c-item p { font-weight: 600; font-size: 16px; }
+  .c-item a.tg { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; border-bottom: 1.5px solid var(--red); padding-bottom: 1px; }
+  .c-item a.tg:hover { color: var(--red); }
+
+  footer { background: var(--black); color: #9b968e; padding: 34px 0 96px; font-size: 13px; }
+  .foot { display: grid; gap: 18px; }
+  .foot .logo { color: #fff; }
+  .foot .demo { color: #d8d4cd; border-left: 3px solid var(--red); padding-left: 10px; }
+
+  .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; transition: transform .3s, opacity .3s; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .sticky-cta.hide { transform: translateY(130%); opacity: 0; pointer-events: none; }
+
+  @media (min-width: 768px) {
+    nav { display: flex; }
+    .head { height: 66px; }
+    .head .btn { padding: 11px 18px; font-size: 12px; }
+    .hero-content { min-height: 660px; padding-left: 20px; padding-bottom: 54px; }
+    .hero h1 { font-size: 64px; }
+    .facts b { font-size: 30px; }
+    .facts small { font-size: 13px; }
+    .facts-row > div { padding: 26px 28px 28px; }
+    .tiles { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .tile img { aspect-ratio: 4/3.4; }
+    .works { padding: 64px 0 68px; }
+    .works-title h2 { font-size: 40px; }
+    .why { padding: 96px 0; }
+    .why h2 { font-size: 54px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .prices { padding: 96px 0; }
+    .prices-grid { grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+    .prices-photo img { aspect-ratio: 1/1; }
+    .prices h2 { font-size: 54px; }
+    .book { padding: 80px 0; }
+    .book-grid { grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .book h2 { font-size: 54px; }
+    form { padding: 34px; }
+    .contacts-wrap { display: grid; grid-template-columns: 1.2fr 1fr; align-items: stretch; }
+    .map { height: auto; min-height: 420px; }
+    .c-grid { padding: 50px; align-content: center; margin: 0; }
+    .c-grid h2 { font-size: 46px; }
+    footer { padding-bottom: 34px; }
+    .foot { grid-template-columns: 1fr 1fr auto; align-items: center; }
+    .sticky-cta { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .hero-bg { left: 34%; }
+    .hero-bg img { object-position: 15% center; }
+    .hero-bg::after { background: linear-gradient(to right, #0b0b0b 0%, rgba(11,11,11,.55) 20%, rgba(11,11,11,0) 45%), linear-gradient(to top, rgba(11,11,11,.55) 0%, rgba(11,11,11,0) 35%); }
+    .hero-content { min-height: 700px; justify-content: center; padding: 80px 20px; }
+    .hero-text { max-width: 600px; }
+    .hero h1 { font-size: 86px; }
+    .hero p { font-size: 18px; }
+    .why-grid { grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+    .why-photo { position: sticky; top: 100px; }
+    .why-photo img { aspect-ratio: 4/5; object-position: 62% center; }
+    .why-badge { left: 22px; bottom: 22px; padding: 18px 22px; }
+    .why-badge b { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topline caps">Мужской барбершоп · только по записи</div>
+
+<header>
+  <div class="wrap head">
+    <a href="#" class="logo">Чёрный гребень</a>
+    <nav class="caps">
+      <a href="#works">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#book">Запись</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#book" class="btn btn-black">Записаться</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"><img src="img/haircut-hall.webp" alt="Барбер стрижёт клиента в зале"></div>
+  <div class="wrap hero-content">
+    <div class="hero-text" id="heroText">
+      <div class="eyebrow caps">Стрижки · борода · бритьё</div>
+      <h1>Мужские стрижки<br>без спешки</h1>
+      <p>Час на одного клиента, а не двадцать минут. Стрижка держит форму несколько недель</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn btn-red">Записаться онлайн</a>
+        <a href="#prices" class="btn btn-ghost">Цены</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap facts-row">
+    <div><b>60 мин</b><small>на одного клиента</small></div>
+    <div><b>10-22</b><small>каждый день</small></div>
+    <div><b>1 200 ₽</b><small>мужская стрижка</small></div>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="works-title">
+      <h2 class="serif">Что мы делаем</h2>
+      <span>Наведите на фото, чтобы увидеть в цвете</span>
+    </div>
+    <div class="tiles">
+      <a href="#prices" class="tile"><img src="img/result.webp" alt="Мужская стрижка фейд"><div class="cap"><b>Стрижка</b><i>от 1 200 ₽</i></div></a>
+      <a href="#prices" class="tile"><img src="img/beard.webp" alt="Оформление бороды"><div class="cap"><b>Борода</b><i>от 800 ₽</i></div></a>
+      <a href="#prices" class="tile"><img src="img/shave.webp" alt="Бритьё опасной бритвой"><div class="cap"><b>Бритьё</b><i>1 000 ₽</i></div></a>
+      <a href="#prices" class="tile"><img src="img/styling.webp" alt="Укладка волос"><div class="cap"><b>Укладка</b><i>500 ₽</i></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div class="why-photo">
+      <img src="img/interior.webp" alt="Зал барбершопа с тремя креслами">
+      <div class="why-badge"><b>3</b><span class="caps">кресла, без потока</span></div>
+    </div>
+    <div>
+      <h2 class="serif">Почему к нам</h2>
+      <div class="bar-red"></div>
+      <p class="lead">Мы небольшие и не гонимся за количеством. Поэтому успеваем сделать хорошо</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-top"><span>01</span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg></div>
+          <h3>Час на одного</h3>
+          <p>Мастер спрашивает, как вы носите волосы, и стрижёт так, чтобы форма держалась неделями</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span>02</span><svg viewBox="0 0 32 32"><rect x="6" y="8" width="20" height="18"/><path d="M6 13h20M11 5v6M21 5v6M12 19l3 3 5-5"/></svg></div>
+          <h3>Без очередей</h3>
+          <p>Работаем только по записи. Пришли и сразу в кресло, без ожидания у стойки</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span>03</span><svg viewBox="0 0 32 32"><path d="M16 4l10 4v8c0 6-4.5 10-10 12C10.5 26 6 22 6 16V8z"/><path d="M11.5 16l3 3 6-6"/></svg></div>
+          <h3>Стерильно</h3>
+          <p>Инструменты обрабатываем после каждого клиента, лезвия одноразовые</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span>04</span><svg viewBox="0 0 32 32"><path d="M6 13h16v6a7 7 0 01-7 7h-2a7 7 0 01-7-7z"/><path d="M22 14h2.5a3 3 0 010 6H22"/><path d="M11 5v4M16 5v4"/></svg></div>
+          <h3>Кофе и тишина</h3>
+          <p>Пока ждёте друга, есть кофе, чай и спокойная музыка без телевизора</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap prices-grid">
+    <div class="prices-photo"><img src="img/tools.webp" alt="Инструменты барбера"></div>
+    <div>
+      <h2 class="serif">Услуги и цены</h2>
+      <div class="bar-red"></div>
+      <div class="list">
+        <div class="item"><b>Мужская стрижка<small>Ножницы и машинка, мытьё, укладка</small></b><span class="t">60 мин</span><span class="p">1 200 ₽</span></div>
+        <div class="item"><b>Стрижка + борода<small>Полный образ за один визит</small></b><span class="t">90 мин</span><span class="p">1 800 ₽</span></div>
+        <div class="item"><b>Оформление бороды<small>Форма, контур, уход маслом</small></b><span class="t">40 мин</span><span class="p">800 ₽</span></div>
+        <div class="item"><b>Королевское бритьё<small>Горячее полотенце, опасная бритва</small></b><span class="t">45 мин</span><span class="p">1 000 ₽</span></div>
+        <div class="item"><b>Укладка<small>Подбор средства под тип волос</small></b><span class="t">20 мин</span><span class="p">500 ₽</span></div>
+        <div class="item"><b>Детская стрижка<small>Для мальчиков до 12 лет</small></b><span class="t">40 мин</span><span class="p">900 ₽</span></div>
+      </div>
+      <p class="hint">Цена окончательная, без доплат «за длину» и «за сложность»</p>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div>
+      <h2 class="serif">Запишитесь на удобное время</h2>
+      <div class="bar-red"></div>
+      <p>Оставьте имя и телефон, администратор напишет и предложит свободное окно</p>
+      <div class="steps">
+        <div><span>01</span>Оставляете заявку, это минута</div>
+        <div><span>02</span>Подтверждаем время в течение 15 минут</div>
+        <div><span>03</span>Напоминаем о записи за 2 часа</div>
+      </div>
+    </div>
+    <div>
+      <form id="form" novalidate>
+        <label>Имя<input type="text" name="name" placeholder="Как к вам обращаться" required></label>
+        <label>Телефон<input type="tel" name="phone" placeholder="+7 900 000-00-00" required></label>
+        <div class="lbl"><span id="ddLabel">Услуга</span>
+          <div class="dd" id="dd">
+            <input type="hidden" name="service" value="Мужская стрижка">
+            <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ddLabel ddVal"><span id="ddVal">Мужская стрижка</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5l5 5 5-5"/></svg></button>
+            <ul class="dd-list" role="listbox" aria-labelledby="ddLabel">
+              <li role="option" tabindex="-1" aria-selected="true">Мужская стрижка<i>1 200 ₽</i></li>
+              <li role="option" tabindex="-1" aria-selected="false">Стрижка + борода<i>1 800 ₽</i></li>
+              <li role="option" tabindex="-1" aria-selected="false">Оформление бороды<i>800 ₽</i></li>
+              <li role="option" tabindex="-1" aria-selected="false">Королевское бритьё<i>1 000 ₽</i></li>
+              <li role="option" tabindex="-1" aria-selected="false">Укладка<i>500 ₽</i></li>
+              <li role="option" tabindex="-1" aria-selected="false">Детская стрижка<i>900 ₽</i></li>
+            </ul>
+          </div>
+        </div>
+        <label>Когда удобно<input type="text" name="when" placeholder="Например, суббота после 14:00"></label>
+        <button class="btn btn-red" type="submit">Отправить заявку</button>
+        <p class="note">Демо-форма, заявка никуда не отправляется</p>
+      </form>
+      <div class="ok" id="ok">
+        <h3 class="serif">Заявка отправлена</h3>
+        <p>Это демо-версия сайта. На настоящем сайте заявка придёт владельцу в Telegram или на почту</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="contacts-wrap">
+    <div class="map" aria-hidden="true">
+      <svg class="streets" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+        <path d="M-20 310 C 140 290, 240 360, 420 330 S 600 280, 640 300" stroke="#c3c9cc" stroke-width="34" fill="none"/>
+        <g stroke="#efece7" stroke-linecap="square" fill="none">
+          <path d="M-20 120 L640 170" stroke-width="22"/>
+          <path d="M-20 230 L640 250" stroke-width="12"/>
+          <path d="M150 -20 L120 440" stroke-width="14"/>
+          <path d="M310 -20 L300 440" stroke-width="22"/>
+          <path d="M470 -20 L500 440" stroke-width="12"/>
+          <path d="M-20 40 L640 70" stroke-width="8"/>
+          <path d="M60 -20 L40 440" stroke-width="7"/>
+          <path d="M560 -20 L590 440" stroke-width="7"/>
+        </g>
+        <rect x="180" y="150" width="90" height="60" fill="#c9c4bc"/>
+        <rect x="350" y="180" width="100" height="50" fill="#c9c4bc"/>
+        <rect x="190" y="30" width="80" height="70" fill="#bfc8b4"/>
+      </svg>
+      <div class="pin"><div class="pin-label">ул. Примерная, 12</div><div class="pin-dot"></div></div>
+      <div class="map-note">Схема условная</div>
+    </div>
+    <div class="c-grid">
+      <h2 class="serif">Контакты</h2>
+      <div class="c-item"><span class="caps">Адрес</span><p>ул. Примерная, 12</p></div>
+      <div class="c-item"><span class="caps">Часы</span><p>Ежедневно 10-22</p></div>
+      <div class="c-item"><span class="caps">Телефон</span><p>+7 900 000-00-00</p></div>
+      <div class="c-item"><span class="caps">Telegram</span>
+        <a class="tg" href="#book"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.4zM8.3 14.1l9.4-5.9c.4-.3.9-.1.5.2l-8 7.3-.3 3.3z"/></svg>@demo_barber</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo">Чёрный гребень</div>
+    <div class="demo">Демо-проект: бизнес, адрес и контакты вымышлены, фото сгенерированы</div>
+    <div>Сайт сделан как пример работы</div>
+  </div>
+</footer>
+
+<a href="#book" class="btn btn-black sticky-cta" id="stickyCta">Записаться онлайн</a>
+
+<script>
+  // Форма (демо)
+  const form = document.getElementById('form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      const bad = f.value.trim().length < 2;
+      f.style.borderColor = bad ? '#c0392b' : '';
+      if (bad) ok = false;
+    });
+    if (!ok) return;
+    form.style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+  });
+
+  // Выпадающий список услуг
+  const dd = document.getElementById('dd');
+  const ddBtn = dd.querySelector('.dd-btn');
+  const ddVal = document.getElementById('ddVal');
+  const ddInput = dd.querySelector('input');
+  const opts = Array.from(dd.querySelectorAll('li'));
+  function ddOpen(v) {
+    dd.classList.toggle('open', v);
+    ddBtn.setAttribute('aria-expanded', v);
+    if (v) (opts.find(o => o.getAttribute('aria-selected') === 'true') || opts[0]).focus();
+  }
+  function ddPick(o) {
+    opts.forEach(x => x.setAttribute('aria-selected', x === o));
+    const name = o.firstChild.textContent.trim();
+    ddVal.textContent = name;
+    ddInput.value = name;
+    ddOpen(false);
+    ddBtn.focus();
+  }
+  ddBtn.addEventListener('click', () => ddOpen(!dd.classList.contains('open')));
+  opts.forEach(o => {
+    o.addEventListener('click', () => ddPick(o));
+    o.addEventListener('keydown', e => {
+      const i = opts.indexOf(o);
+      if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(i + 1, opts.length - 1)].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(i - 1, 0)].focus(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ddPick(o); }
+      if (e.key === 'Escape' || e.key === 'Tab') { ddOpen(false); ddBtn.focus(); }
+    });
+  });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) ddOpen(false); });
+
+  // Липкая кнопка на телефоне
+  const cta = document.getElementById('stickyCta');
+  const seen = new Set();
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); });
+    cta.classList.toggle('hide', seen.size > 0);
+  }, { threshold: 0.1 });
+  [document.getElementById('book'), document.getElementById('heroText')].forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>

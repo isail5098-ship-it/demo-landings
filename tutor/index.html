@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Формула - онлайн-школа точных наук (демо)</title>
+<meta name="description" content="Демо-лендинг онлайн-школы: математика, физика и информатика 5-11 класс, подготовка к ОГЭ и ЕГЭ, бесплатный пробный урок.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F3EFEA;
+    --bg2: #EBE5DD;
+    --card: #FFFFFF;
+    --ink: #1D1D1F;
+    --muted: #7A746C;
+    --line: #E2DBD1;
+    --green: #7DB35B;
+    --green-d: #6A9E49;
+    --green-soft: #E6F0DC;
+    --peach: #F6E3D6;
+    --lilac: #ECE4F3;
+    --sky: #E2ECF2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Onest, system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .sheet { background: #FAF8F5; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -.025em; line-height: 1.08; }
+  h2 { font-size: 32px; }
+  .dot { color: var(--green); }
+  section { padding: 64px 0; }
+  .sub { color: var(--muted); margin-top: 12px; max-width: 520px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 40px; font: inherit; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; transition: background .2s, transform .2s; }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #000; transform: translateY(-1px); }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: var(--green-d); }
+  .btn-line { background: transparent; border: 1.5px solid var(--ink); }
+  .btn-line:hover { background: var(--ink); color: #fff; }
+
+  /* Шапка */
+  header { position: sticky; top: 0; z-index: 30; background: rgba(250,248,245,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .head { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 700; font-size: 21px; letter-spacing: -.03em; }
+  nav { display: none; gap: 30px; font-size: 14px; font-weight: 500; }
+  nav a { padding: 4px 0; border-bottom: 1.5px solid transparent; }
+  nav a:hover { border-color: var(--green); }
+  .head .btn { padding: 9px 16px; font-size: 13px; }
+
+  /* Первый экран */
+  .hero { padding: 32px 0 46px; }
+  .hero h1 { font-size: 50px; line-height: 1.02; letter-spacing: -.035em; }
+  .hero .lead { color: var(--muted); margin: 18px 0 22px; max-width: 420px; font-size: 17px; }
+  .quick { display: flex; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(60,40,20,.07); max-width: 420px; }
+  .quick input { flex: 1; min-width: 0; border: 0; padding: 18px; font: inherit; font-size: 15px; background: transparent; color: var(--ink); }
+  .quick input:focus { outline: none; }
+  .quick button { border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 600; padding: 0 20px; cursor: pointer; }
+  .quick button:hover { background: var(--green-d); }
+  .quick-done { display: none; max-width: 420px; background: var(--green-soft); border-radius: 14px; padding: 16px 18px; font-weight: 500; }
+  .hint { margin-top: 12px; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .hint i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+  .lessons { display: flex; gap: 8px; height: 380px; margin-top: 34px; }
+  .lesson { position: relative; flex: 1; min-width: 0; border-radius: 18px; overflow: hidden; cursor: pointer; transition: flex .7s cubic-bezier(.6,.05,.2,1); background: var(--bg2); }
+  .lesson.active { flex: 5; }
+  .lesson img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+  .lesson.active img { transform: scale(1.03); }
+  .lesson::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(20,16,12,.62) 100%); }
+  .lesson .v { position: absolute; left: 50%; bottom: 18px; z-index: 2; color: #fff; font-weight: 600; font-size: 16px; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; transition: opacity .3s; }
+  .lesson .info { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 2; color: #fff; display: flex; justify-content: space-between; align-items: end; gap: 10px; opacity: 0; transform: translateY(8px); transition: opacity .4s .25s, transform .4s .25s; }
+  .lesson .info b { font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+  .lesson .info span { text-align: right; font-size: 12px; line-height: 1.2; opacity: .9; white-space: nowrap; }
+  .lesson .info span strong { display: block; font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
+  .lesson.active .v { opacity: 0; }
+  .lesson.active .info { opacity: 1; transform: none; }
+
+  .access { text-align: center; padding: 54px 0 0; }
+  .access h2 { font-size: 23px; }
+  .access p { color: var(--muted); margin-top: 8px; }
+
+  /* Преподаватели */
+  .tabs { display: flex; gap: 22px; overflow-x: auto; margin: 22px 0 26px; padding-bottom: 4px; scrollbar-width: none; }
+  .tabs button { border: 0; background: none; font: inherit; font-size: 14px; color: var(--muted); padding: 4px 0; border-bottom: 1.5px solid transparent; cursor: pointer; white-space: nowrap; }
+  .tabs button.on { color: var(--ink); border-color: var(--ink); font-weight: 500; }
+  .teachers { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+  .teacher { scroll-snap-align: start; transition: opacity .3s; }
+  .teacher.off { display: none; }
+  .teacher .ph { border-radius: 18px; overflow: hidden; aspect-ratio: 3/3.6; }
+  .teacher .ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .6s; }
+  .teacher:hover .ph img { transform: scale(1.04); }
+  .teacher h3 { font-size: 19px; margin-top: 14px; }
+  .teacher p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .teacher .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .teacher .tags span { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 3px 10px; font-size: 12px; }
+
+  /* Почему мы */
+  .why-head { display: grid; gap: 14px; margin-bottom: 30px; }
+  .why-grid { display: grid; gap: 28px; }
+  .feats { display: grid; gap: 0; position: relative; }
+  .feat { display: flex; gap: 16px; padding: 14px 0; position: relative; }
+  .feat .ic { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; position: relative; z-index: 1; }
+  .feat .ic svg { width: 18px; height: 18px; stroke: var(--ink); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .feat:not(:last-child)::before { content: ""; position: absolute; left: 19.5px; top: 54px; bottom: -14px; border-left: 1.5px dashed #cfc6ba; }
+  .feat b { display: block; font-weight: 600; font-size: 16px; }
+  .feat small { color: var(--muted); font-size: 14px; }
+  .photo-card { position: relative; }
+  .photo-card img { border-radius: 20px; width: 100%; aspect-ratio: 4/3.4; object-fit: cover; object-position: 60% center; }
+  .chip { position: absolute; background: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: 0 12px 30px rgba(40,30,20,.14); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .chip b { display: block; font-size: 14px; }
+  .chip small { color: var(--muted); }
+  .chip .g { width: 30px; height: 30px; border-radius: 50%; background: var(--green-soft); display: grid; place-items: center; color: var(--green-d); font-weight: 700; flex: none; }
+  .chip-1 { left: 12px; bottom: -18px; }
+  .chip-2 { right: 12px; top: 14px; }
+  .chip-2 .live { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 4px rgba(229,72,77,.18); }
+
+  /* План подготовки */
+  .plan { background: var(--ink); color: #fff; border-radius: 26px; padding: 34px 22px; margin-top: 64px; }
+  .plan h2 { font-size: 28px; }
+  .plan .sub { color: #a9a39b; }
+  .road { display: grid; gap: 0; margin-top: 28px; }
+  .stage { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid #343437; }
+  .stage .m { color: #a9a39b; font-size: 13px; padding-top: 3px; }
+  .stage b { font-weight: 600; display: block; }
+  .stage small { color: #a9a39b; font-size: 14px; }
+  .bar { height: 6px; border-radius: 6px; background: #343437; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 6px; background: var(--green); }
+
+  /* Цены */
+  .prices-grid { display: grid; gap: 14px; margin-top: 30px; }
+  .price { background: #fff; border-radius: 22px; padding: 26px 22px; display: flex; flex-direction: column; border: 1px solid var(--line); }
+  .price.best { background: var(--green-soft); border-color: #cfe2bd; }
+  .price .top { display: flex; justify-content: space-between; align-items: center; }
+  .price .badge { background: var(--green); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+  .price h3 { font-size: 20px; }
+  .price .sum { font-size: 40px; font-weight: 500; letter-spacing: -.03em; margin-top: 14px; }
+  .price .per { color: var(--muted); font-size: 14px; }
+  .price ul { list-style: none; margin: 18px 0 22px; display: grid; gap: 9px; flex: 1; font-size: 15px; align-content: start; }
+  .price li { padding-left: 22px; position: relative; }
+  .price li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .price .btn { width: 100%; }
+
+  /* Запись */
+  .book { padding-top: 20px; }
+  .book-card { background: #fff; border-radius: 26px; overflow: hidden; display: grid; }
+  .book-card .pic img { width: 100%; height: 260px; object-fit: cover; object-position: center 30%; }
+  .book-body { padding: 28px 22px 30px; }
+  .steps { display: grid; gap: 8px; margin: 18px 0 24px; }
+  .steps div { display: flex; gap: 12px; align-items: center; font-size: 15px; }
+  .steps span { width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green-d); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  form { display: grid; gap: 12px; }
+  .row2 { display: grid; gap: 12px; }
+  input, select { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 15px 14px; font: inherit; font-size: 15px; color: var(--ink); }
+  input:focus, select:focus { outline: none; border-color: var(--green); background: #fff; }
+  form .btn { width: 100%; padding: 16px; }
+  .note { font-size: 12px; color: var(--muted); text-align: center; }
+  .ok { display: none; background: var(--green-soft); border-radius: 16px; padding: 26px 20px; text-align: center; }
+  .ok h3 { font-size: 22px; margin-bottom: 6px; }
+  .ok p { color: var(--muted); font-size: 15px; }
+
+  /* Вопросы */
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { font-weight: 500; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--green-d); font-size: 24px; line-height: 1; font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); margin-top: 10px; font-size: 15px; max-width: 640px; }
+
+  /* Подвал */
+  footer { background: #FAF8F5; border-top: 1px solid var(--line); padding: 46px 0 100px; }
+  .foot { display: grid; gap: 30px; }
+  .foot .logo { font-size: 24px; }
+  .foot .about { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 280px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px; }
+  .cols small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .cols p, .cols a { font-weight: 500; }
+  .cols a.tg { display: inline-flex; align-items: center; gap: 6px; color: var(--green-d); }
+  .bottom { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+  .bottom .demo { color: var(--ink); font-weight: 500; }
+
+  .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .3s, opacity .3s; }
+  .sticky-cta.hide { transform: translateY(130%); opacity: 0; pointer-events: none; }
+
+  @media (min-width: 768px) {
+    section { padding: 96px 0; }
+    h2 { font-size: 42px; }
+    nav { display: flex; }
+    .hero { padding: 56px 0 30px; }
+    .hero h1 { font-size: 76px; }
+    .lessons { height: 440px; }
+    .access h2 { font-size: 34px; }
+    .teachers { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+    .why-head { grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; }
+    .plan { padding: 48px; }
+    .plan h2 { font-size: 38px; }
+    .road { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .stage { grid-template-columns: 1fr; border-top: 0; padding: 0; gap: 6px; }
+    .stage small { display: block; min-height: 50px; }
+    .photo-card img { aspect-ratio: 16/10.5; }
+    .prices-grid { grid-template-columns: repeat(3, 1fr); }
+    .book-card { grid-template-columns: .9fr 1.1fr; }
+    .book-card .pic { position: relative; }
+    .book-card .pic img { position: absolute; inset: 0; height: 100%; }
+    .book-body { padding: 44px; }
+    .row2 { grid-template-columns: 1fr 1fr; }
+    .foot { grid-template-columns: 1fr 1.4fr; }
+    .cols { grid-template-columns: repeat(4, 1fr); }
+    footer { padding-bottom: 40px; }
+    .sticky-cta { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .hero-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 50px; align-items: center; }
+    .lessons { margin-top: 0; height: 470px; }
+    .why-grid { grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+    .faq-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a href="#" class="logo">Формула<span class="dot">.</span></a>
+    <nav>
+      <a href="#teachers">Преподаватели</a>
+      <a href="#why">Как учим</a>
+      <a href="#prices">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#book" class="btn btn-dark">Пробный урок</a>
+  </div>
+</header>
+
+<div class="sheet">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Учись.<br>Понимай.<br>Сдавай<span class="dot">.</span></h1>
+      <p class="lead">Онлайн-школа математики, физики и информатики для 5-11 классов. Занятия один на один и в мини-группах.</p>
+      <form class="quick" id="quick" novalidate>
+        <input type="text" placeholder="Телефон или @telegram" aria-label="Телефон или Telegram" required>
+        <button type="submit">Записаться</button>
+      </form>
+      <div class="quick-done" id="quickDone">Готово! Это демо: на настоящем сайте мы бы написали вам.</div>
+      <p class="hint"><i></i>Первый урок-знакомство бесплатно</p>
+    </div>
+    <div class="lessons" id="lessons">
+      <div class="lesson active"><img src="img/algebra.webp" alt="Тетрадь с уравнениями"><span class="v">Алгебра</span><div class="info"><b>Алгебра</b><span><strong>7-11</strong>класс</span></div></div>
+      <div class="lesson"><img src="img/geometry.webp" alt="Циркуль и чертежи"><span class="v">Геометрия</span><div class="info"><b>Геометрия</b><span><strong>7-11</strong>класс</span></div></div>
+      <div class="lesson"><img src="img/oge.webp" alt="Бланки экзамена"><span class="v">ОГЭ</span><div class="info"><b>Подготовка<br>к ОГЭ</b><span><strong>9</strong>класс</span></div></div>
+      <div class="lesson"><img src="img/ege.webp" alt="Ноутбук и калькулятор"><span class="v">ЕГЭ</span><div class="info"><b>Подготовка<br>к ЕГЭ</b><span><strong>10-11</strong>класс</span></div></div>
+    </div>
+  </div>
+  <div class="wrap access">
+    <h2>Три предмета, один понятный план<span class="dot">.</span></h2>
+    <p>Математика · Физика · Информатика</p>
+  </div>
+</section>
+</div>
+
+<section id="teachers">
+  <div class="wrap">
+    <h2>Преподаватели<span class="dot">.</span></h2>
+    <div class="tabs" id="tabs">
+      <button class="on" data-f="all">Все</button>
+      <button data-f="math">Математика</button>
+      <button data-f="phys">Физика</button>
+      <button data-f="info">Информатика</button>
+    </div>
+    <div class="teachers" id="teachersList">
+      <div class="teacher" data-s="math">
+        <div class="ph" style="background:var(--peach)"><img src="img/t-anna.webp" alt="Анна, преподаватель математики"></div>
+        <h3>Анна Соколова</h3>
+        <p>Математика · ведёт с 5 по 11 класс</p>
+        <div class="tags"><span>ОГЭ</span><span>ЕГЭ профиль</span><span>Олимпиады</span></div>
+      </div>
+      <div class="teacher" data-s="phys">
+        <div class="ph" style="background:var(--sky)"><img src="img/t-igor.webp" alt="Игорь, преподаватель физики"></div>
+        <h3>Игорь Лебедев</h3>
+        <p>Физика · объясняет через опыты и задачи из жизни</p>
+        <div class="tags"><span>ОГЭ</span><span>ЕГЭ</span><span>7-11 класс</span></div>
+      </div>
+      <div class="teacher" data-s="info">
+        <div class="ph" style="background:var(--lilac)"><img src="img/t-elena.webp" alt="Елена, преподаватель информатики"></div>
+        <h3>Елена Миронова</h3>
+        <p>Информатика · Python с нуля и задачи ЕГЭ</p>
+        <div class="tags"><span>Python</span><span>ЕГЭ</span><span>8-11 класс</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
+<section id="why">
+  <div class="wrap">
+    <div class="why-head">
+      <h2>Занятия, после которых<br>правда понятно<span class="dot">.</span></h2>
+      <p class="sub">Школа даёт тему за 45 минут на 30 человек. У нас урок под одного ученика: идём в его темпе и возвращаемся к тому, что не встало на место.</p>
+    </div>
+    <div class="why-grid">
+      <div class="feats">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><div><b>Личный план</b><small>После пробного урока составляем план по темам и срокам.</small></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div><div><b>Домашка с проверкой</b><small>Разбираем ошибки письменно, а не просто ставим оценку.</small></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></div><div><b>Чат между уроками</b><small>Застрял на задаче вечером, пишешь и получаешь подсказку.</small></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><div><b>Отчёт родителям</b><small>Раз в месяц коротко: что прошли и над чем работаем.</small></div></div>
+      </div>
+      <div class="photo-card">
+        <img src="img/lesson.webp" alt="Преподаватель ведёт онлайн-урок">
+        <div class="chip chip-2"><span class="live"></span><div><b>Урок идёт</b><small>Алгебра · 9 класс</small></div></div>
+        <div class="chip chip-1"><span class="g">✓</span><div><b>Домашка проверена</b><small>Разбор ошибок в чате</small></div></div>
+      </div>
+    </div>
+
+    <div class="plan">
+      <h2>Как готовимся к ЕГЭ за учебный год<span class="dot">.</span></h2>
+      <p class="sub">Пример плана для 11 класса. Точный план составляем после пробного урока.</p>
+      <div class="road">
+        <div class="stage"><span class="m">Сентябрь</span><div><b>Диагностика</b><small>Проверяем, какие темы уже знаем</small><div class="bar"><i style="width:20%"></i></div></div></div>
+        <div class="stage"><span class="m">Окт - дек</span><div><b>База</b><small>Закрываем пробелы первой части</small><div class="bar"><i style="width:40%"></i></div></div></div>
+        <div class="stage"><span class="m">Янв - март</span><div><b>Вторая часть</b><small>Задачи с развёрнутым ответом</small><div class="bar"><i style="width:65%"></i></div></div></div>
+        <div class="stage"><span class="m">Апрель</span><div><b>Пробники</b><small>Пишем варианты на время</small><div class="bar"><i style="width:85%"></i></div></div></div>
+        <div class="stage"><span class="m">Май</span><div><b>Финиш</b><small>Повторение и спокойный настрой</small><div class="bar"><i style="width:100%"></i></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Форматы и цены<span class="dot">.</span></h2>
+    <p class="sub">Занятия по видеосвязи с общей онлайн-доской. Нужен компьютер или планшет.</p>
+    <div class="prices-grid">
+      <div class="price">
+        <div class="top"><h3>Разовый урок</h3></div>
+        <div class="sum">1 500 ₽</div>
+        <div class="per">60 минут, один на один</div>
+        <ul><li>Разбор темы или домашки</li><li>Запись урока после занятия</li><li>Можно без абонемента</li></ul>
+        <a href="#book" class="btn btn-line">Записаться</a>
+      </div>
+      <div class="price best">
+        <div class="top"><h3>8 уроков</h3><span class="badge">Выбирают чаще</span></div>
+        <div class="sum">11 000 ₽</div>
+        <div class="per">1 375 ₽ за урок, 2 раза в неделю</div>
+        <ul><li>Личный план подготовки</li><li>Домашка с проверкой</li><li>Чат с преподавателем</li><li>Отчёт родителям</li></ul>
+        <a href="#book" class="btn btn-dark">Выбрать</a>
+      </div>
+      <div class="price">
+        <div class="top"><h3>Мини-группа</h3></div>
+        <div class="sum">900 ₽</div>
+        <div class="per">за урок, до 4 учеников</div>
+        <ul><li>Подготовка к ОГЭ и ЕГЭ</li><li>Пробный экзамен раз в месяц</li><li>Домашка с проверкой</li></ul>
+        <a href="#book" class="btn btn-line">Записаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="book-card">
+      <div class="pic"><img src="img/student.webp" alt="Ученица на онлайн-уроке"></div>
+      <div class="book-body">
+        <h2>Бесплатный пробный урок<span class="dot">.</span></h2>
+        <div class="steps">
+          <div><span>1</span>Оставляете заявку</div>
+          <div><span>2</span>30 минут знакомимся и проверяем уровень</div>
+          <div><span>3</span>Получаете план и расписание</div>
+        </div>
+        <form id="form" novalidate>
+          <input type="text" name="name" placeholder="Имя родителя или ученика" required>
+          <input type="text" name="contact" placeholder="Телефон или @telegram" required>
+          <div class="row2">
+            <select name="subject" aria-label="Предмет">
+              <option>Математика</option>
+              <option>Физика</option>
+              <option>Информатика</option>
+            </select>
+            <select name="grade" aria-label="Класс">
+              <option>5-6 класс</option>
+              <option>7-8 класс</option>
+              <option>9 класс, ОГЭ</option>
+              <option>10-11 класс, ЕГЭ</option>
+            </select>
+          </div>
+          <button class="btn btn-green" type="submit">Записаться на пробный урок</button>
+          <p class="note">Демо-форма: заявка никуда не отправляется.</p>
+        </form>
+        <div class="ok" id="ok">
+          <h3>Заявка отправлена<span class="dot">.</span></h3>
+          <p>Это демо-версия сайта. На настоящем сайте заявка придёт владельцу в Telegram или на почту.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq-grid">
+    <h2>Частые вопросы<span class="dot">.</span></h2>
+    <div style="margin-top:24px">
+      <details open><summary>Что нужно для занятий?</summary><p>Компьютер или планшет с камерой и интернет. Ссылку на урок и доску присылаем перед занятием.</p></details>
+      <details><summary>Можно ли перенести урок?</summary><p>Да, если предупредить за 24 часа. Урок просто переносится на другое время.</p></details>
+      <details><summary>Как оплачивать?</summary><p>Переводом перед уроком или сразу за пакет. Пакет действует 6 недель.</p></details>
+      <details><summary>А если не понравится?</summary><p>Для этого и нужен бесплатный первый урок. Если формат не подошёл, вы ничего не платите.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">Формула<span class="dot">.</span></div>
+        <p class="about">Онлайн-школа точных наук для 5-11 классов. Занимаемся из любого города.</p>
+      </div>
+      <div class="cols">
+        <div><small>Telegram</small><a class="tg" href="#book"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.6-1.4zM8.3 14.1l9.4-5.9c.4-.3.9-.1.5.2l-8 7.3-.3 3.3z"/></svg>@demo_formula</a></div>
+        <div><small>Телефон</small><p>+7 900 000-00-00</p></div>
+        <div><small>Почта</small><p>hello@example.com</p></div>
+        <div><small>Время</small><p>Пн-Сб, 9-21</p></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span class="demo">Демо-проект. Школа, преподаватели и контакты вымышлены, фото сгенерированы.</span>
+      <span>Сайт сделан как пример работы</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#book" class="btn btn-dark sticky-cta" id="stickyCta">Бесплатный пробный урок</a>
+
+<script>
+  // Карточки уроков: раскрываются по клику и сами по очереди
+  const cards = Array.from(document.querySelectorAll('.lesson'));
+  let cur = 0, timer;
+  function show(i) { cards.forEach(function (c, k) { c.classList.toggle('active', k === i); }); cur = i; }
+  function auto() { clearInterval(timer); timer = setInterval(function () { show((cur + 1) % cards.length); }, 3500); }
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function () { show(i); auto(); });
+    c.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) { show(i); clearInterval(timer); } });
+  });
+  document.getElementById('lessons').addEventListener('mouseleave', auto);
+  auto();
+
+  // Фильтр преподавателей
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    const b = e.target.closest('button'); if (!b) return;
+    this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.teacher').forEach(function (t) {
+      t.classList.toggle('off', b.dataset.f !== 'all' && t.dataset.s !== b.dataset.f);
+    });
+  });
+
+  // Быстрая заявка на первом экране
+  document.getElementById('quick').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const v = this.querySelector('input').value.trim();
+    if (v.length < 3) { this.style.boxShadow = '0 0 0 2px #e5484d'; return; }
+    this.style.display = 'none';
+    document.getElementById('quickDone').style.display = 'block';
+  });
+
+  // Основная форма
+  const form = document.getElementById('form');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      const bad = f.value.trim().length < 2;
+      f.style.borderColor = bad ? '#e5484d' : '';
+      if (bad) ok = false;
+    });
+    if (!ok) return;
+    form.style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+  });
+
+  // Нижняя кнопка на телефоне
+  const cta = document.getElementById('stickyCta');
+  const seen = new Set();
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.isIntersecting ? seen.add(en.target) : seen.delete(en.target); });
+    cta.classList.toggle('hide', seen.size > 0);
+  }, { threshold: 0.1 });
+  [document.getElementById('book'), document.querySelector('.hero')].forEach(function (el) { io.observe(el); });
+</script>
+</body>
+</html>
