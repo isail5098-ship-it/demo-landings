@@ -62,6 +62,11 @@
   .quick input:focus { outline: none; }
   .quick button { border: 0; background: var(--green); color: #fff; font: inherit; font-weight: 600; padding: 0 20px; cursor: pointer; }
   .quick button:hover { background: var(--green-d); }
+  @media (max-width: 479px) {
+    .quick { flex-direction: column; }
+    .quick input { padding: 17px 18px; }
+    .quick button { padding: 15px 20px; font-size: 16px; }
+  }
   .quick-done { display: none; max-width: 420px; background: var(--green-soft); border-radius: 14px; padding: 16px 18px; font-weight: 500; }
   .hint { margin-top: 12px; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 8px; }
   .hint i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
