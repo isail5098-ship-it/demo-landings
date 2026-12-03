@@ -75,7 +75,11 @@
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; }
   .tile { position: relative; overflow: hidden; }
   .tile img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .5s, transform .6s; }
-  .tile:hover img { filter: grayscale(0); transform: scale(1.04); }
+  .tile { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tile.on img { filter: grayscale(0); transform: scale(1.04); }
+  @media (hover: hover) { .tile:hover img { filter: grayscale(0); transform: scale(1.04); } }
+  .hint-touch { display: none; }
+  @media (hover: none) { .hint-hover { display: none; } .hint-touch { display: inline; } }
   .tile .cap { display: flex; justify-content: space-between; gap: 6px; padding: 12px 2px 0; }
   .tile .cap b { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
   .tile .cap i { font-style: normal; color: #b9b3aa; font-size: 13px; white-space: nowrap; }
@@ -156,7 +160,7 @@
   .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 36px 20px 44px; }
   .c-grid h2 { grid-column: 1 / -1; font-size: 34px; line-height: 1; }
   .c-item .caps { color: var(--grey); display: block; margin-bottom: 4px; font-size: 11px; }
-  .c-item p { font-weight: 600; font-size: 16px; }
+  .c-item p { font-weight: 600; font-size: 16px; white-space: nowrap; }
   .c-item a.tg { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; border-bottom: 1.5px solid var(--red); padding-bottom: 1px; }
   .c-item a.tg:hover { color: var(--red); }
 
@@ -168,6 +172,7 @@
   .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; transition: transform .3s, opacity .3s; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
   .sticky-cta.hide { transform: translateY(130%); opacity: 0; pointer-events: none; }
 
+  @media (max-width: 379px) { .c-grid { grid-template-columns: 1fr; } }
   @media (min-width: 768px) {
     nav { display: flex; }
     .head { height: 66px; }
@@ -260,13 +265,13 @@
   <div class="wrap">
     <div class="works-title">
       <h2 class="serif">Что мы делаем</h2>
-      <span>Наведите на фото, чтобы увидеть в цвете</span>
+      <span><span class="hint-hover">Наведите на фото, чтобы увидеть в цвете</span><span class="hint-touch">Нажмите на фото, чтобы увидеть в цвете</span></span>
     </div>
     <div class="tiles">
-      <a href="#prices" class="tile"><img src="img/result.webp" alt="Мужская стрижка фейд"><div class="cap"><b>Стрижка</b><i>от 1 200 ₽</i></div></a>
-      <a href="#prices" class="tile"><img src="img/beard.webp" alt="Оформление бороды"><div class="cap"><b>Борода</b><i>от 800 ₽</i></div></a>
-      <a href="#prices" class="tile"><img src="img/shave.webp" alt="Бритьё опасной бритвой"><div class="cap"><b>Бритьё</b><i>1 000 ₽</i></div></a>
-      <a href="#prices" class="tile"><img src="img/styling.webp" alt="Укладка волос"><div class="cap"><b>Укладка</b><i>500 ₽</i></div></a>
+      <div class="tile"><img src="img/result.webp" alt="Мужская стрижка фейд"><div class="cap"><b>Стрижка</b><i>от 1 200 ₽</i></div></div>
+      <div class="tile"><img src="img/beard.webp" alt="Оформление бороды"><div class="cap"><b>Борода</b><i>от 800 ₽</i></div></div>
+      <div class="tile"><img src="img/shave.webp" alt="Бритьё опасной бритвой"><div class="cap"><b>Бритьё</b><i>1 000 ₽</i></div></div>
+      <div class="tile"><img src="img/styling.webp" alt="Укладка волос"><div class="cap"><b>Укладка</b><i>500 ₽</i></div></div>
     </div>
   </div>
 </section>
@@ -427,6 +432,9 @@
     form.style.display = 'none';
     document.getElementById('ok').style.display = 'block';
   });
+
+  // Плитки: по нажатию фото становится цветным (на телефоне)
+  document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => t.classList.toggle('on')));
 
   // Выпадающий список услуг
   const dd = document.getElementById('dd');

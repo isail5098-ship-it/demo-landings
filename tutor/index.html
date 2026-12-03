@@ -177,9 +177,16 @@
   .foot { display: grid; gap: 30px; }
   .foot .logo { font-size: 24px; }
   .foot .about { color: var(--muted); font-size: 14px; margin-top: 8px; max-width: 280px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px; }
-  .cols small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-  .cols p, .cols a { font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr; font-size: 15px; }
+  .cols > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .cols > div:first-child { border-top: 1px solid var(--line); }
+  .cols small { display: block; color: var(--muted); font-size: 13px; }
+  .cols p, .cols a { font-weight: 600; white-space: nowrap; }
+  @media (min-width: 560px) {
+    .cols { grid-template-columns: 1fr 1fr; gap: 20px; font-size: 14px; }
+    .cols > div, .cols > div:first-child { display: block; padding: 0; border: 0; }
+    .cols small { font-size: 12px; margin-bottom: 4px; }
+  }
   .cols a.tg { display: inline-flex; align-items: center; gap: 6px; color: var(--green-d); }
   .bottom { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
   .bottom .demo { color: var(--ink); font-weight: 500; }
